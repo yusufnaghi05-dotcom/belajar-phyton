@@ -2,7 +2,7 @@ from datetime import date
 import inflect
 p = inflect.engine()
 import sys
-def main():
+def main(): 
     try:
         tanggal = input("Date of Birth: ")
         print(convert(tanggal))
@@ -13,7 +13,7 @@ def convert(x):
     today = date.today()
     selisih = today - tanggal_baru
     jumlah_hari = selisih.days
-    if jumlah_hari < 0: 
+    if jumlah_hari < 0:
         raise ValueError
     menit = jumlah_hari * 24 * 60
     return f"{p.number_to_words(menit, andword="").capitalize()} minutes"
