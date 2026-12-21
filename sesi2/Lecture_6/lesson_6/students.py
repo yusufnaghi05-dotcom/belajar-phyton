@@ -22,24 +22,24 @@
 #         student = {}
 #         student['name'] = name
 #         student['house'] = house
-#         students.append(student)
+# #         students.append(student)
 
-# for student in sorted(students, key=lambda student: student['name']):
-#     print(f'{student['name']} is in {student['house']}')
+# # for student in sorted(students, key=lambda student: student['name']):
+# #     print(f'{student['name']} is in {student['house']}')
 
-# students = []
+# # students = []
 
-# with open('students.csv') as file:
-#     for line in file:
-#         name, house = line.rstrip().split(',')
-#         student = {'name': name, 'house': house}
-#         students.append(student)
+# # with open('students.csv') as file:
+# #     for line in file:
+# #         name, house = line.rstrip().split(',')
+# #         student = {'name': name, 'house': house}
+# #         students.append(student)
 
-# def get_name(x):
-#     return student['name']
+# # def get_name(x):
+# #     return student['name']
 
-# for student in sorted(students, key=get_name, reverse=False):
-#     print(f'{student['name']} is in {student['house']}')
+# # for student in sorted(students, key=get_name, reverse=False):
+# #     print(f'{student['name']} is in {student['house']}')
 
 # import csv
 
