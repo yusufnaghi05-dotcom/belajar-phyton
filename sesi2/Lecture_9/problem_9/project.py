@@ -2,9 +2,9 @@ import csv
 from datetime import date
 
 def main():
-    print("===== MENU =====")
-    print("1. Add transactions.\n2. View transactions.\n3. Calculate balance.\n4. Exit")
     while True:
+        print("===== MENU =====")
+        print("1. Add transactions.\n2. View transactions.\n3. Calculate balance.\n4. Exit")
         choice = input("Please select a menu option(1/2/3/4): ")
         if choice == "1":
             add_transaction()
@@ -17,14 +17,20 @@ def main():
         
         elif choice == "4":
             return
+        
         else:
             print("Please choose 1, 2, 3, or 4")
             continue
 def add_transaction():
     with open("transactions.csv", "a", newline="") as file:
         writer = csv.DictWriter(file, fieldnames=["name", "amount", "type", "category", "date"])
-        transaction_name = input("What is you transaction name? : ")
-
+        while True:
+            transaction_name = input("What is you transaction name? : ").title().strip()
+            if not transaction_name:
+                print("Input cannot be empty")
+            else:
+                break
+    
         while True:
             try:
                 transaction_nominal = int(input("What is the transaction amount? : "))
@@ -37,18 +43,25 @@ def add_transaction():
                     print("The amount must be a number!")
 
         while True:
-            transaction_type = input("What is your transaction type? [Income/Expense] : ").title()
+            transaction_type = input("What is your transaction type? [Income/Expense] : ").title().strip()
             if transaction_type != "Income" and transaction_type != "Expense":
+                print('Input must be "Income" or "Expense".')
                 continue
             else:
                 break
-        transaction_category = input("What is your transaction category? : ")
+        while True:
+            transaction_category = input("What is your transaction category? : ").title().strip()
+            if not transaction_category:
+                print("Input cannot be empty.")
+                continue 
+            else:
+                break
         transaction_date = date.today().isoformat()
         writer.writerow({"name": transaction_name, "amount": transaction_nominal, "type": transaction_type, "category": transaction_category, "date": transaction_date})
 
 def format_number(number):
     return f"{number:,}".replace(",", ".")
-                    
+
 def view_transactions():
     with open("transactions.csv") as file:
         reader = csv.DictReader(file)
