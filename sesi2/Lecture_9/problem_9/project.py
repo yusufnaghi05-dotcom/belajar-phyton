@@ -21,6 +21,15 @@ def main():
         else:
             print("Please choose 1, 2, 3, or 4")
             continue
+        
+def validate_transaction_type(transaction_type): 
+    if transaction_type != "Income" and transaction_type != "Expense":
+        print('Input must be "Income" or "Expense"')
+        return False
+    else:
+        return True
+    
+    
 def add_transaction():
     with open("transactions.csv", "a", newline="") as file:
         writer = csv.DictWriter(file, fieldnames=["name", "amount", "type", "category", "date"])
@@ -41,14 +50,12 @@ def add_transaction():
                     continue
             except ValueError:
                     print("The amount must be a number!")
-
+                    
         while True:
             transaction_type = input("What is your transaction type? [Income/Expense] : ").title().strip()
-            if transaction_type != "Income" and transaction_type != "Expense":
-                print('Input must be "Income" or "Expense".')
-                continue
-            else:
+            if validate_transaction_type(transaction_type):
                 break
+            
         while True:
             transaction_category = input("What is your transaction category? : ").title().strip()
             if not transaction_category:
@@ -98,18 +105,11 @@ def calculate_balance():
                 total_income += int(data["amount"])
             elif data["type"] == "Expense":
                 total_expenses += int(data["amount"])
-        ending_balance = beginning_balance + total_income - total_expenses
+        ending_balance = calculate_ending_balance(beginning_balance, total_income, total_expenses)
         print(f"Beginning balance: Rp{format_number(beginning_balance)}\nTotal income: Rp{format_number(total_income)}\nTotal expenses: Rp{format_number(total_expenses)}\nEnding balance: Rp{format_number(ending_balance)}")
            
-        
+def calculate_ending_balance(beginning_balance, total_income, total_expenses):
+    return beginning_balance + total_income - total_expenses
+    
 if __name__ == "__main__":
     main()
-    
-# import csv
-
-# name = input("What is your name? ")
-# home = input("Where is your home? ")
-
-# with open("students.csv", "a", newline="") as file:
-#     writer = csv.DictWriter(file, fieldnames=["name", "home"])
-#     writer.writerow({"home": home, "name": name})
