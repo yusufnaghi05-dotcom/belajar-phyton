@@ -31,38 +31,40 @@ def validate_transaction_type(transaction_type):
     
     
 def add_transaction():
+    # with open("transactions.csv", "a", newline="") as file:
+    #     writer = csv.DictWriter(file, fieldnames=["name", "amount", "type", "category", "date"])
+    while True:
+        transaction_name = input("What is your transaction name? : ").title().strip()
+        if not transaction_name:
+            print("Input cannot be empty")
+        else:
+            break
+
+    while True:
+        try:
+            transaction_nominal = int(input("What is the transaction amount? : "))
+            if transaction_nominal > 0:
+                break
+            elif transaction_nominal <= 0:
+                print("The amount must be more than 0")
+                continue
+        except ValueError:
+                print("The amount must be a number!")
+                
+    while True:
+        transaction_type = input("What is your transaction type? [Income/Expense] : ").title().strip()
+        if validate_transaction_type(transaction_type):
+            break
+        
+    while True:
+        transaction_category = input("What is your transaction category? : ").title().strip()
+        if not transaction_category:
+            print("Input cannot be empty.")
+            continue 
+        else:
+            break
     with open("transactions.csv", "a", newline="") as file:
         writer = csv.DictWriter(file, fieldnames=["name", "amount", "type", "category", "date"])
-        while True:
-            transaction_name = input("What is you transaction name? : ").title().strip()
-            if not transaction_name:
-                print("Input cannot be empty")
-            else:
-                break
-    
-        while True:
-            try:
-                transaction_nominal = int(input("What is the transaction amount? : "))
-                if transaction_nominal > 0:
-                    break
-                elif transaction_nominal <= 0:
-                    print("The amount must be more than 0")
-                    continue
-            except ValueError:
-                    print("The amount must be a number!")
-                    
-        while True:
-            transaction_type = input("What is your transaction type? [Income/Expense] : ").title().strip()
-            if validate_transaction_type(transaction_type):
-                break
-            
-        while True:
-            transaction_category = input("What is your transaction category? : ").title().strip()
-            if not transaction_category:
-                print("Input cannot be empty.")
-                continue 
-            else:
-                break
         transaction_date = date.today().isoformat()
         writer.writerow({"name": transaction_name, "amount": transaction_nominal, "type": transaction_type, "category": transaction_category, "date": transaction_date})
 
