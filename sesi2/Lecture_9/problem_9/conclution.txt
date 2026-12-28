@@ -1,0 +1,5 @@
+That concludes my presentation of Transaction Recorder.
+
+Through this project, I learned more about Python programming, especially functions, CSV file handling, input validation, and unit testing.
+
+Thank you for watching!

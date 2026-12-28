@@ -31,8 +31,6 @@ def validate_transaction_type(transaction_type):
     
     
 def add_transaction():
-    # with open("transactions.csv", "a", newline="") as file:
-    #     writer = csv.DictWriter(file, fieldnames=["name", "amount", "type", "category", "date"])
     while True:
         transaction_name = input("What is your transaction name? : ").title().strip()
         if not transaction_name:
