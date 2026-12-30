@@ -17,7 +17,7 @@ def test_format_number():
     assert format_number(0) == "0"
     assert format_number(1000000) == "1.000.000"
     
-def test_calculat_ending_balance():
+def test_calculate_ending_balance():
     assert calculate_ending_balance(15000, 10000, 5000) == 20000
     assert calculate_ending_balance(0, 40000, 10000) == 30000
     assert calculate_ending_balance(0, 0, 0) == 0
